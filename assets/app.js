@@ -56,7 +56,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = new FormData(f);
-      var msg = 'Hello, I would like a price.\n' +
+      var msg = 'Hello, I would like a consultation.\n' +
         'Name: ' + d.get('name') + '\n' +
         'Phone: ' + d.get('phone') + '\n' +
         'Service: ' + d.get('service');
