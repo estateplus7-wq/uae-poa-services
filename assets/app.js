@@ -76,6 +76,8 @@
       },
     };
     window.Tawk_API.onChatStarted = function () { track('tawk_chat_started', { page: location.pathname }); };
+    // Quiz page: keep the screen clear so Tawk's greeting bubble can't cover the answers (WhatsApp stays)
+    if (document.querySelector('.quiz')) window.Tawk_API.onLoad = function () { window.Tawk_API.hideWidget(); };
     var t = document.createElement('script');
     t.async = true; t.src = 'https://embed.tawk.to/' + S.tawkTo; t.charset = 'UTF-8';
     t.setAttribute('crossorigin', '*');
