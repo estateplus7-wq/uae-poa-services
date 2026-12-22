@@ -255,3 +255,26 @@ a.card:hover{box-shadow:0 20px 40px -18px rgba(20,18,28,.28);transform:translate
 }
 
 @media(max-width:600px){.promo{flex-wrap:nowrap;font-size:.78rem;gap:.5rem;padding:.45em .6em;text-align:left}.promo b{flex:none;font-size:.72rem}}
+
+/* POA checker + guides */
+.quiz-wrap .lead-p{margin-bottom:1.5rem}
+.quiz{background:#fff;color:var(--ink);border-radius:var(--r);padding:1.6rem;box-shadow:0 20px 60px rgba(0,0,0,.35);margin-top:1rem}
+.quiz-bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:1.2rem}
+.quiz-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--orange));transition:width .3s}
+.quiz-step{display:none}.quiz-step.on{display:block;animation:wa-in .25s ease}
+.quiz-n{font-size:.8rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.06em;margin:0 0 .3rem}
+.quiz h2{color:var(--ink);font-size:1.45rem;margin:0 0 1rem}
+.quiz-opts{display:grid;gap:.6rem}@media(min-width:600px){.quiz-opts{grid-template-columns:1fr 1fr}}
+.quiz-opts button{font:inherit;font-weight:600;text-align:left;padding:.95rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;transition:.15s}
+.quiz-opts button:hover{border-color:var(--orange);background:#fff4ee;transform:translateY(-1px)}
+.quiz-back{font:inherit;background:none;border:0;color:var(--mut);margin-top:1rem;cursor:pointer;padding:0}
+.qr-name{color:var(--orange)!important}.qr-urgent{background:#fff7d6;border-radius:10px;padding:.7rem .9rem;font-weight:600}
+.quiz .btn-outline{color:var(--ink);border-color:var(--ink)}
+.quiz-band{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.2rem;background:linear-gradient(120deg,#fff7d6,#ffe9dc);border:1.5px solid #ffd9a3;border-radius:var(--r);padding:1.3rem 1.5rem;color:var(--ink);text-decoration:none}
+.quiz-band>span:nth-child(2){flex:1 1 260px}.quiz-band-ic{font-size:2rem}
+.g-grid{display:grid;gap:2rem}@media(min-width:900px){.g-grid{grid-template-columns:1fr 300px;align-items:start}.g-side{position:sticky;top:90px}}
+.g-body h2{font-size:1.5rem;margin:1.8rem 0 .6rem}.g-body h2:first-child{margin-top:0}
+.g-ol{padding-left:1.3rem}.g-ol li{margin:.45rem 0}
+.g-cta{background:var(--char);color:#fff;border-radius:var(--r);padding:1.4rem;margin:2rem 0 1rem}.g-cta p{color:#d8d4e2}
+.g-link{display:block;padding:.55rem 0;border-bottom:1px solid #ffe3a3;color:var(--ink);font-weight:600;text-decoration:none}
+.g-side .btn{margin-top:1rem}

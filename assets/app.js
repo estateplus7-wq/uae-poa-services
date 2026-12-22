@@ -114,7 +114,42 @@
   // Auto-open once per visit after a few seconds
   var closed = false;
   try { closed = sessionStorage.getItem('waClosed') === '1'; } catch (_) {}
-  if (!closed) setTimeout(open, 5000);
+  if (!closed && !document.querySelector('.quiz')) setTimeout(open, 5000);
+
+  // POA checker quiz
+  var quiz = document.querySelector('.quiz');
+  if (quiz) {
+    var R = JSON.parse(quiz.getAttribute('data-results'));
+    var steps = quiz.querySelectorAll('.quiz-step');
+    var bar = quiz.querySelector('.quiz-bar span');
+    var ans = {}, labels = {}, cur = 0;
+    var show = function (i) {
+      cur = i;
+      steps.forEach(function (st, j) { st.classList.toggle('on', j === i); });
+      bar.style.width = Math.round((i / (steps.length - 1)) * 100) + '%';
+    };
+    var finish = function () {
+      var key = ans.where === 'abroad' ? 'abroad' : (ans.purpose === 'general' ? 'general' : 'special');
+      var r = R[key];
+      quiz.querySelector('.qr-name').textContent = r.name;
+      quiz.querySelector('.qr-why').textContent = r.why;
+      quiz.querySelector('.qr-urgent').style.display = ans.when === 'today' ? '' : 'none';
+      quiz.querySelector('.qr-more').href = quiz.querySelector('.qr-link[data-k="' + key + '"]').href;
+      quiz.querySelector('.qr-wa').href = waLink('Hello, I used your POA check.\nNeed: ' + labels.purpose + '\nI am: ' + labels.where + '\nTiming: ' + labels.when + '\nRecommended: ' + r.name);
+      track('quiz_complete', { result: key });
+      show(steps.length - 1);
+    };
+    quiz.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.classList.contains('quiz-restart')) { ans = {}; labels = {}; show(0); return; }
+      if (b.classList.contains('quiz-back')) { show(Math.max(0, cur - 1)); return; }
+      var st = b.closest('.quiz-step'), k = st.getAttribute('data-key');
+      ans[k] = b.getAttribute('data-v');
+      labels[k] = b.textContent.replace(/^\W+/, '').trim();
+      if (cur + 2 < steps.length) show(cur + 1); else finish();
+    });
+  }
 
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function waIcon() {
