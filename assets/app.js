@@ -118,6 +118,48 @@
   try { closed = sessionStorage.getItem('waClosed') === '1'; } catch (_) {}
   if (!closed && !document.querySelector('.quiz') && document.documentElement.lang !== 'ar') setTimeout(open, 5000);
 
+  // Language menu — Google Translate, loaded only after a visitor picks a language
+  (function () {
+    var box = document.querySelector('.lang');
+    if (!box) return;
+    var btn = box.querySelector('.lang-btn');
+    var m = document.cookie.match(/(?:^|; )googtrans=\/[^/]*\/([^;]+)/);
+    var cur = m ? decodeURIComponent(m[1]) : 'en';
+    var label = function (c) { return c === 'zh-CN' ? '中文' : c.toUpperCase(); };
+    box.querySelector('.lang-cur').textContent = label(cur);
+    var mark = box.querySelector('[data-lang="' + cur + '"]');
+    if (mark) mark.classList.add('on');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      btn.setAttribute('aria-expanded', box.classList.toggle('open'));
+    });
+    document.addEventListener('click', function () { box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
+    var setCookie = function (v, days) {
+      var exp = days < 0 ? '; expires=Thu, 01 Jan 1970 00:00:00 GMT' : '';
+      document.cookie = 'googtrans=' + v + exp + '; path=/';
+      document.cookie = 'googtrans=' + v + exp + '; path=/; domain=' + location.hostname;
+    };
+    box.querySelectorAll('[data-lang]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var c = a.getAttribute('data-lang');
+        var src = document.documentElement.lang || 'en';
+        if (c === src) setCookie('', -1); else setCookie('/' + src + '/' + c, 1);
+        track('language_change', { language: c });
+        location.reload();
+      });
+    });
+    if (cur !== 'en' && cur !== document.documentElement.lang) {
+      window.gtInit = function () {
+        new window.google.translate.TranslateElement({ pageLanguage: document.documentElement.lang || 'en', autoDisplay: false }, 'gt_el');
+      };
+      var s = document.createElement('script');
+      s.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  })();
+
   // POA checker quiz
   var quiz = document.querySelector('.quiz');
   if (quiz) {

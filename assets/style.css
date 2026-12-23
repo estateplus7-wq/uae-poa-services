@@ -283,3 +283,16 @@ a.card:hover{box-shadow:0 20px 40px -18px rgba(20,18,28,.28);transform:translate
 .rtl{font-family:Tahoma,'Segoe UI',Arial,sans-serif}.rtl h1,.rtl h2,.rtl h3{font-family:Tahoma,'Segoe UI',Arial,sans-serif;letter-spacing:0}
 .rtl .ticks li{padding-left:0;padding-right:1.8rem}.rtl .ticks li:before{left:auto;right:0}.rtl .g-ol{padding-left:0;padding-right:1.3rem}
 .rtl .faq summary:after{right:auto;left:0}.rtl .faq summary{padding-right:0;padding-left:2rem}
+
+/* Language menu */
+.tb-right{display:flex;align-items:center;gap:.9rem}
+.lang{position:relative}
+.lang-btn{font:inherit;font-size:.85rem;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.25em .75em;cursor:pointer}
+.lang-btn .car{font-size:.7em;opacity:.8}
+.lang-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.25);padding:.35rem;min-width:170px;max-height:60vh;overflow:auto;z-index:1000}
+.lang.open .lang-menu{display:block}
+.topbar .lang-menu a{display:block;color:var(--ink);font-family:inherit;font-size:.92rem;font-weight:500;letter-spacing:0;padding:.5em .8em;border-radius:8px}
+.topbar .lang-menu a:hover{background:var(--bg)}.topbar .lang-menu a.on{background:#fff4ee;color:var(--orange);font-weight:700}
+/* hide Google Translate's own bar and tooltips */
+iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
+body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}
