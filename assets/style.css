@@ -279,3 +279,7 @@ a.card:hover{box-shadow:0 20px 40px -18px rgba(20,18,28,.28);transform:translate
 .g-cta{background:var(--char);color:#fff;border-radius:var(--r);padding:1.4rem;margin:2rem 0 1rem}.g-cta p{color:#d8d4e2}
 .g-link{display:block;padding:.55rem 0;border-bottom:1px solid #ffe3a3;color:var(--ink);font-weight:600;text-decoration:none}
 .g-side .btn{margin-top:1rem}
+/* Arabic page */
+.rtl{font-family:Tahoma,'Segoe UI',Arial,sans-serif}.rtl h1,.rtl h2,.rtl h3{font-family:Tahoma,'Segoe UI',Arial,sans-serif;letter-spacing:0}
+.rtl .ticks li{padding-left:0;padding-right:1.8rem}.rtl .ticks li:before{left:auto;right:0}.rtl .g-ol{padding-left:0;padding-right:1.3rem}
+.rtl .faq summary:after{right:auto;left:0}.rtl .faq summary{padding-right:0;padding-left:2rem}

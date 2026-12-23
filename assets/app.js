@@ -116,7 +116,7 @@
   // Auto-open once per visit after a few seconds
   var closed = false;
   try { closed = sessionStorage.getItem('waClosed') === '1'; } catch (_) {}
-  if (!closed && !document.querySelector('.quiz')) setTimeout(open, 5000);
+  if (!closed && !document.querySelector('.quiz') && document.documentElement.lang !== 'ar') setTimeout(open, 5000);
 
   // POA checker quiz
   var quiz = document.querySelector('.quiz');
