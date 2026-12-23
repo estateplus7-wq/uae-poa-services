@@ -296,3 +296,11 @@ a.card:hover{box-shadow:0 20px 40px -18px rgba(20,18,28,.28);transform:translate
 /* hide Google Translate's own bar and tooltips */
 iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
 body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}
+
+/* Free zones by emirate */
+.fz-jump{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.fz-jump a{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.5em 1em;font-weight:600;color:var(--ink);text-decoration:none}
+.fz-jump a:hover{border-color:var(--orange);color:var(--orange)}.fz-jump em{font-style:normal;color:var(--mut);font-weight:500}
+.fz-em{margin-top:2.5rem;scroll-margin-top:90px}.fz-em-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:1rem}
+.fz-em-head h2{font-size:1.6rem;margin:0}
+@media(min-width:1050px){.dd-menu a span{white-space:nowrap}}
