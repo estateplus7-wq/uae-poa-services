@@ -77,7 +77,20 @@
     };
     window.Tawk_API.onChatStarted = function () { track('tawk_chat_started', { page: location.pathname }); };
     // Quiz page: keep the screen clear so Tawk's greeting bubble can't cover the answers (WhatsApp stays)
-    if (document.querySelector('.quiz')) window.Tawk_API.onLoad = function () { window.Tawk_API.hideWidget(); };
+    // Otherwise open the chat window automatically after 4 seconds on the page (once per visit)
+    var tawkT0 = Date.now();
+    window.Tawk_API.onLoad = function () {
+      var T = window.Tawk_API;
+      if (document.querySelector('.quiz')) { T.hideWidget(); return; }
+      var done = false;
+      try { done = sessionStorage.getItem('tawkAuto') === '1'; } catch (_) {}
+      if (done) return;
+      setTimeout(function () {
+        try { sessionStorage.setItem('tawkAuto', '1'); } catch (_) {}
+        if (T.isChatMaximized && T.isChatMaximized()) return;
+        T.maximize();
+      }, Math.max(0, 4000 - (Date.now() - tawkT0)));
+    };
     var t = document.createElement('script');
     t.async = true; t.src = 'https://embed.tawk.to/' + S.tawkTo; t.charset = 'UTF-8';
     t.setAttribute('crossorigin', '*');
