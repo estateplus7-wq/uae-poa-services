@@ -79,6 +79,18 @@
     // Quiz page: keep the screen clear so Tawk's greeting bubble can't cover the answers (WhatsApp stays)
     // Otherwise open the chat window automatically after 4 seconds on the page (once per visit)
     var tawkT0 = Date.now();
+    var tease = function (T) {
+      var b = document.createElement('div');
+      b.className = 'tk-tease';
+      b.innerHTML = '<button type="button" class="tk-x" aria-label="Close">✕</button><b>👋 Hi! Need help with a POA?</b><span>Chat with us — we reply in minutes.</span>';
+      document.body.appendChild(b);
+      requestAnimationFrame(function () { b.classList.add('show'); });
+      b.addEventListener('click', function (e) {
+        b.remove();
+        if (!e.target.classList.contains('tk-x')) T.maximize();
+      });
+      if (T.onChatMaximized === undefined) T.onChatMaximized = function () { b.remove(); };
+    };
     window.Tawk_API.onLoad = function () {
       var T = window.Tawk_API;
       if (document.querySelector('.quiz')) { T.hideWidget(); return; }
@@ -88,6 +100,8 @@
       setTimeout(function () {
         try { sessionStorage.setItem('tawkAuto', '1'); } catch (_) {}
         if (T.isChatMaximized && T.isChatMaximized()) return;
+        // Phones: Tawk opens full-screen, so show a small teaser bubble instead
+        if (window.innerWidth < 768) { tease(T); return; }
         T.maximize();
       }, Math.max(0, 4000 - (Date.now() - tawkT0)));
     };
