@@ -227,14 +227,14 @@ a.card:hover{box-shadow:0 20px 40px -18px rgba(20,18,28,.28);transform:translate
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
 
 /* WhatsApp chat popup */
-.wa-fab{position:fixed;right:18px;bottom:76px;z-index:70;width:62px;height:62px;border-radius:50%;border:0;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:wa-pulse 2.2s infinite}
+.wa-fab{position:fixed;left:18px;bottom:76px;z-index:70;width:62px;height:62px;border-radius:50%;border:0;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:wa-pulse 2.2s infinite}
 .wa-fab svg{width:34px;height:34px}
 .wa-badge{position:absolute;top:-2px;right:-2px;background:#e02424;color:#fff;font-size:.78rem;font-weight:800;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff}
 @keyframes wa-pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 @media(min-width:960px){.wa-fab{bottom:24px}}
-.wa-pop{position:fixed;right:12px;left:12px;bottom:148px;z-index:71;max-width:370px;margin-left:auto;border-radius:22px;overflow:hidden;background:#eef7f0;box-shadow:0 18px 50px rgba(0,0,0,.3);transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:all .25s ease}
+.wa-pop{position:fixed;left:12px;right:12px;bottom:148px;z-index:71;max-width:370px;margin-right:auto;border-radius:22px;overflow:hidden;background:#eef7f0;box-shadow:0 18px 50px rgba(0,0,0,.3);transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:all .25s ease}
 .wa-pop.show{transform:none;opacity:1;pointer-events:auto}
-@media(min-width:960px){.wa-pop{bottom:98px;left:auto;width:370px}}
+@media(min-width:960px){.wa-pop{bottom:98px;right:auto;width:370px}}
 .wa-head{background:var(--green);color:#fff;display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem}
 .wa-head b{display:block;font-size:1.15rem;line-height:1.1}
 .wa-head small{opacity:.9;font-size:.78rem}

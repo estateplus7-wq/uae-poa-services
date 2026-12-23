@@ -65,14 +65,14 @@
     });
   });
 
-  // ── Tawk.to live chat (bottom-left), if configured ──
+  // ── Tawk.to live chat (bottom-right; WhatsApp is bottom-left), if configured ──
   if (S.tawkTo) {
     window.Tawk_API = window.Tawk_API || {};
     window.Tawk_LoadStart = new Date();
     window.Tawk_API.customStyle = {
       visibility: {
-        desktop: { position: 'bl', xOffset: 20, yOffset: 20 },
-        mobile: { position: 'bl', xOffset: 12, yOffset: 72 },
+        desktop: { position: 'br', xOffset: 20, yOffset: 20 },
+        mobile: { position: 'br', xOffset: 12, yOffset: 72 },
       },
     };
     window.Tawk_API.onChatStarted = function () { track('tawk_chat_started', { page: location.pathname }); };
