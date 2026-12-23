@@ -84,39 +84,21 @@
     document.body.appendChild(t);
   }
 
-  // ── WhatsApp chat popup (bottom-right) ──
+  // ── WhatsApp floating button ──
   var service = (document.querySelector('form.lead') || {}).dataset;
   service = service && service.service ? service.service : '';
   var hello = service ? 'Hello, I need help with: ' + service : 'Hello, I need help with a document service.';
 
-  var box = document.createElement('div');
-  box.className = 'wa-pop';
-  box.innerHTML =
-    '<div class="wa-head"><span class="wa-logo">' + waIcon() + '</span><div><b>WhatsApp</b><small>Typically replies in minutes</small></div>' +
-    '<button class="wa-x" type="button" aria-label="Close chat">✕</button></div>' +
-    '<div class="wa-body">' +
-    '<div class="wa-msg">Hi, welcome to <b>' + esc(S.brand) + '</b> 👋</div>' +
-    '<div class="wa-msg wa-d2">How are you? Our agent will connect with you soon.</div>' +
-    '<div class="wa-msg wa-d3">Can we help you? Leave your phone number or tap below to chat.</div>' +
-    '<a class="wa-open" data-track="whatsapp_click" target="_blank" rel="noopener" href="' + waLink(hello) + '">Open Chat ' + waIcon() + '</a>' +
-    '</div>';
-  var fab = document.createElement('button');
+  // WhatsApp: just a floating button (bottom-left) that opens WhatsApp directly — no popup
+  var fab = document.createElement('a');
   fab.className = 'wa-fab';
-  fab.type = 'button';
+  fab.href = waLink(hello);
+  fab.target = '_blank';
+  fab.rel = 'noopener';
+  fab.setAttribute('data-track', 'whatsapp_click');
   fab.setAttribute('aria-label', 'Chat on WhatsApp');
-  fab.innerHTML = waIcon() + '<span class="wa-badge">2</span>';
-  document.body.appendChild(box);
+  fab.innerHTML = waIcon();
   document.body.appendChild(fab);
-
-  function open() { box.classList.add('show'); fab.querySelector('.wa-badge').style.display = 'none'; }
-  function close() { box.classList.remove('show'); try { sessionStorage.setItem('waClosed', '1'); } catch (_) {} }
-  fab.addEventListener('click', function () { box.classList.contains('show') ? close() : open(); });
-  box.querySelector('.wa-x').addEventListener('click', close);
-
-  // Auto-open once per visit after a few seconds
-  var closed = false;
-  try { closed = sessionStorage.getItem('waClosed') === '1'; } catch (_) {}
-  if (!closed && !document.querySelector('.quiz') && document.documentElement.lang !== 'ar') setTimeout(open, 5000);
 
   // Language menu — Google Translate, loaded only after a visitor picks a language
   (function () {
